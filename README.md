@@ -1,8 +1,8 @@
 # spec-controller
 
-**Your build goes red when a behaviour you named has no passing proof.**
+**Your build stays green only while every behaviour you named has a test or automated check that ran, passed, and could have failed.**
 
-It is built for teams where coding agents write most of the code. An agent optimises for passing tests, and can delete or weaken the checks that stand in its way; `balance` makes each such change a second entry that review sees.
+It is built for teams where coding agents write most of the code. An agent optimises for passing tests, and can delete a test or switch a check off rather than fix the code; `balance` makes each such change a second entry that review sees.
 
 You name each behaviour of your software as a scenario in a Gherkin `.feature` file, with a claim code of the form `@CLM-<FFF>-<NNN>`. Each test and each CI check cites the code of the behaviour it proves. On every CI run, `spec-controller balance` reads the reports your tools already write and checks every named behaviour against them. Each proof it asks for must have run and passed. A CI check must also have been able to fail its build: a step set to `continue-on-error` cannot, nor can one that swallows its own failure with `|| true` or `set +e`. Whether a test asserts anything is not checked. If a proof falls short, the build goes red.
 
